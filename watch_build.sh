@@ -1,6 +1,6 @@
 #!/bin/bash
 TOKEN=$(cat ~/.workbuddy_ghtoken)
-RUN=44687839442
+RUN=44695010716
 REPO=wpm369079365/ponwrt-xg140g
 for i in $(seq 1 120); do
   J=$(curl -s -H "Authorization: Bearer $TOKEN" "https://api.github.com/repos/$REPO/actions/runs/$RUN/jobs")

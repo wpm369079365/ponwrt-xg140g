@@ -8,8 +8,16 @@ lines = CFG.read_text(encoding="utf-8").splitlines()
 
 TARGET = "CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_nokia_xg-040g-md-ubi"
 WANTED_Y = [
-    "CONFIG_PACKAGE_luci-app-homeproxy",
-    "CONFIG_PACKAGE_sing-box",
+    # 透明代理：Honk (eBPF，替换 HomeProxy/sing-box)
+    "CONFIG_PACKAGE_honk",
+    "CONFIG_PACKAGE_luci-app-honk",
+    "CONFIG_PACKAGE_v2ray-geoip",
+    "CONFIG_PACKAGE_v2ray-geosite",
+    "CONFIG_PACKAGE_bpftool-minimal",
+    "CONFIG_PACKAGE_kmod-veth",
+    "CONFIG_PACKAGE_kmod-nft-queue",
+    "CONFIG_PACKAGE_kmod-nfnetlink-queue",
+    "CONFIG_PACKAGE_kmod-sched-bpf",
     "CONFIG_PACKAGE_luci-app-ddns",
     "CONFIG_PACKAGE_ddns-scripts",
     "CONFIG_PACKAGE_ddns-scripts-services",
@@ -43,6 +51,10 @@ WANTED_Y = [
     "CONFIG_PACKAGE_transmission-web-control",
 ]
 WANTED_N = [
+    # HomeProxy/sing-box 换成 Honk
+    "CONFIG_PACKAGE_luci-app-homeproxy",
+    "CONFIG_PACKAGE_sing-box",
+    "CONFIG_PACKAGE_sing-box-tiny",
     "CONFIG_SING_BOX_BUILD_NAIVE_OUTBOUND",
     "CONFIG_SING_BOX_TINY_BUILD_NAIVE_OUTBOUND",
     "CONFIG_PACKAGE_aria2",

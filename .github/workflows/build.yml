@@ -8,7 +8,9 @@ on:
   workflow_dispatch:
 
 env:
-  REPO_URL: https://github.com/pbs05/ponwrt
+  # wuziwei/ponwrt-ZN504-HG5585F = pbs05/ponwrt 的活跃增强 fork，原生包含
+  # AN7581 PPE/NPU 硬件流卸载修复（931/932 等）+ Honk eBPF 透明代理 + BTF 配置
+  REPO_URL: https://github.com/wuziwei/ponwrt-ZN504-HG5585F
   REPO_BRANCH: master
   CONFIG_FILE: .config
   DIY_P1_SH: diy-part1.sh
@@ -83,7 +85,9 @@ jobs:
         echo "===== selected device ====="
         grep -E '^CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_.*=y$' .config || true
         echo "===== key plugins ====="
-        grep -E '^CONFIG_PACKAGE_(luci-app-homeproxy|sing-box|luci-app-ddns|luci-app-openlist|openlist|vlmcsd|luci-app-vlmcsd|ppp-mod-pppoe)=y$' .config || true
+        grep -E '^CONFIG_PACKAGE_(honk|luci-app-honk|luci-app-ddns|luci-app-openlist|openlist|vlmcsd|luci-app-vlmcsd|ppp-mod-pppoe)=y$' .config || true
+        echo "===== proxy off ====="
+        grep -E '^# CONFIG_PACKAGE_(luci-app-homeproxy|sing-box) is not set' .config || true
         make download -j8
         find dl -size -1024c -exec rm -f {} +
 
@@ -123,10 +127,12 @@ jobs:
       run: |
         echo "release_tag=$(date +'%Y.%m.%d-%H%M')" >> "$GITHUB_OUTPUT"
         {
-          echo "XG-140G-MD firmware (pbs05/ponwrt, AN7581)"
+          echo "XG-140G-MD firmware (AN7581, 无无线)"
           echo
           echo "源码: $REPO_URL ($REPO_BRANCH)"
-          echo "插件: HomeProxy + sing-box, DDNS, OpenList, KMS(vlmcsd), PPPoE/PON"
+          echo "内核修复: 931/932 AN7581 IPv6 PPPoE 硬件流卸载 + 941/947/951/995 NPU/PPE 稳定性"
+          echo "透明代理: Honk (eBPF 零拷贝，按需 honk-install 安装核心)"
+          echo "插件: Honk, DDNS, OpenList, KMS(vlmcsd), PPPoE/PON, USB/Samba, Transmission"
           echo "登录: 10.0.0.1 / root / password"
         } > release.txt
 
